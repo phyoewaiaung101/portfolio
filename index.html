@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Phyoe Wai Aung (John) | Business Operations & Project Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B3A5C;
+    --navy-dark: #0F2540;
+    --gold: #C8A96E;
+    --gold-light: #E8D4A8;
+    --off-white: #F5F2ED;
+    --light-bg: #EEF2F7;
+    --text: #1A1A2E;
+    --text-muted: #5A6070;
+    --white: #FFFFFF;
+    --section-pad: 90px 0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(27,58,92,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px; height: 68px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1e4a7a 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 60px 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(200,169,110,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(200,169,110,0.06) 0%, transparent 40%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; max-width: 1100px; width: 100%;
+    align-items: center; position: relative; z-index: 1;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(200,169,110,0.15);
+    border: 1px solid rgba(200,169,110,0.4);
+    color: var(--gold-light);
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem; font-weight: 300;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-actions { display: flex; gap: 16px; animation: fadeUp 0.8s 0.3s ease both; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-weight: 600; font-size: 0.9rem;
+    padding: 14px 32px; border-radius: 3px;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(200,169,110,0.3);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: rgba(255,255,255,0.85);
+    font-weight: 500; font-size: 0.9rem;
+    padding: 14px 32px; border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Hero right card */
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+  .stat-box { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900;
+    color: var(--gold); display: block;
+  }
+  .stat-label { color: rgba(255,255,255,0.6); font-size: 0.82rem; font-weight: 400; margin-top: 4px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.8rem; padding: 6px 14px; border-radius: 20px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: var(--section-pad); }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 60px; }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; color: var(--navy-dark);
+    margin-bottom: 16px; line-height: 1.2;
+  }
+  .section-line {
+    width: 50px; height: 3px;
+    background: var(--gold); margin-bottom: 48px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+  .about-sidebar {}
+  .about-avatar {
+    width: 160px; height: 160px; border-radius: 4px;
+    background: linear-gradient(135deg, var(--navy) 0%, #1e4a7a 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900; color: var(--gold);
+    margin-bottom: 28px;
+    box-shadow: 0 12px 40px rgba(27,58,92,0.2);
+  }
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .contact-list li { display: flex; align-items: center; gap: 12px; }
+  .contact-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--light-bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-info { font-size: 0.88rem; color: var(--text-muted); }
+  .contact-info strong { display: block; color: var(--text); font-weight: 500; font-size: 0.88rem; }
+
+  .about-text p { color: var(--text-muted); margin-bottom: 20px; font-size: 1rem; line-height: 1.8; }
+  .value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .value-card {
+    background: var(--light-bg);
+    border-radius: 6px; padding: 20px 22px;
+    border-left: 3px solid var(--navy);
+  }
+  .value-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .value-card p { font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--off-white); }
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(to bottom, var(--navy), var(--gold));
+  }
+  .timeline-item { position: relative; margin-bottom: 52px; }
+  .timeline-dot {
+    position: absolute; left: -38px; top: 6px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--white); border: 3px solid var(--navy);
+    transition: background 0.2s;
+  }
+  .timeline-item:hover .timeline-dot { background: var(--gold); border-color: var(--gold); }
+  .timeline-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .timeline-title { font-size: 1.1rem; font-weight: 600; color: var(--navy-dark); }
+  .timeline-company { font-size: 0.9rem; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+  .timeline-date {
+    font-size: 0.82rem; color: var(--text-muted);
+    background: var(--light-bg); padding: 4px 12px; border-radius: 20px;
+    font-weight: 500; white-space: nowrap;
+  }
+  .timeline-bullets { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .timeline-bullets li { display: flex; gap: 10px; font-size: 0.92rem; color: var(--text-muted); }
+  .timeline-bullets li::before { content: '▸'; color: var(--navy); font-size: 0.8rem; margin-top: 3px; flex-shrink: 0; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy-dark); }
+  #skills .section-title { color: var(--white); }
+  #skills .section-label { color: var(--gold-light); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .skill-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 28px;
+    transition: all 0.25s;
+  }
+  .skill-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(200,169,110,0.4);
+    transform: translateY(-4px);
+  }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .skill-card h3 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 14px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    background: rgba(200,169,110,0.12);
+    border: 1px solid rgba(200,169,110,0.2);
+    color: var(--gold-light);
+    font-size: 0.77rem; padding: 4px 12px; border-radius: 3px;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .project-card {
+    background: var(--off-white);
+    border-radius: 8px; padding: 32px;
+    border-top: 4px solid var(--navy);
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(27,58,92,0.12); }
+  .project-card::after {
+    content: ''; position: absolute; bottom: 0; right: 0;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(27,58,92,0.04);
+    transform: translate(30%, 30%);
+  }
+  .project-type {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .project-card h3 { font-size: 1.1rem; font-weight: 600; color: var(--navy-dark); margin-bottom: 12px; }
+  .project-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tech-tag {
+    background: var(--light-bg);
+    color: var(--navy); font-size: 0.78rem;
+    padding: 4px 12px; border-radius: 3px; font-weight: 500;
+  }
+
+  /* ── ROADMAP ── */
+  #roadmap { background: var(--light-bg); }
+  .roadmap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .roadmap-card {
+    background: var(--white);
+    border-radius: 8px; padding: 28px;
+    position: relative; overflow: hidden;
+  }
+  .roadmap-phase {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--white); background: var(--navy);
+    display: inline-block; padding: 4px 12px; border-radius: 2px; margin-bottom: 14px;
+  }
+  .roadmap-card h3 { font-size: 1rem; font-weight: 600; color: var(--navy-dark); margin-bottom: 14px; }
+  .roadmap-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .roadmap-items li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; color: var(--text-muted); }
+  .roadmap-items li span { color: var(--gold); font-size: 0.85rem; margin-top: 1px; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    text-align: center; padding: 100px 60px;
+  }
+  #contact .section-label { color: var(--gold-light); }
+  #contact .section-title { color: var(--white); margin-bottom: 16px; }
+  #contact .section-line { margin: 0 auto 40px; }
+  #contact p { color: rgba(255,255,255,0.65); font-size: 1.05rem; max-width: 520px; margin: 0 auto 40px; }
+  .contact-grid {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  }
+  .contact-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 40px; padding: 12px 24px;
+    color: var(--white); font-size: 0.9rem; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-chip:hover { background: rgba(200,169,110,0.15); border-color: var(--gold); color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-dark);
+    text-align: center; padding: 28px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer p { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 800px) {
+    nav { padding: 0 24px; }
+    .nav-links { gap: 20px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .container { padding: 0 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid, .projects-grid, .roadmap-grid { grid-template-columns: 1fr; }
+    .value-grid { grid-template-columns: 1fr; }
+    #contact { padding: 80px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">John · PWA</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">Open to Opportunities · Bangkok, Thailand</div>
+      <h1>Phyoe Wai Aung<br><span>(John)</span></h1>
+      <p class="hero-sub">Business Operations & Project Management Professional — turning process challenges into measurable results across healthcare and marketing sectors.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#experience" class="btn-outline">View My Work</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="stat-num">3+</span>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">500+</span>
+          <div class="stat-label">Products Managed</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">2</span>
+          <div class="stat-label">Industries</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">2</span>
+          <div class="stat-label">Qualifications</div>
+        </div>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-pill">Operations</span>
+        <span class="hero-pill">Project Management</span>
+        <span class="hero-pill">Data Analysis</span>
+        <span class="hero-pill">Process Improvement</span>
+        <span class="hero-pill">Team Coordination</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-sidebar fade-in">
+        <div class="about-avatar">J</div>
+        <ul class="contact-list">
+          <li>
+            <div class="contact-icon">📍</div>
+            <div class="contact-info"><strong>Location</strong>Bangkok, Thailand</div>
+          </li>
+          <li>
+            <div class="contact-icon">📞</div>
+            <div class="contact-info"><strong>Phone</strong>+66 991 430 247</div>
+          </li>
+          <li>
+            <div class="contact-icon">✉️</div>
+            <div class="contact-info"><strong>Email</strong>phyoewaiaung1003@gmail.com</div>
+          </li>
+          <li>
+            <div class="contact-icon">🌐</div>
+            <div class="contact-info"><strong>Languages</strong>English · Burmese</div>
+          </li>
+        </ul>
+      </div>
+      <div class="about-text fade-in">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Bridging Operations & Strategy</h2>
+        <div class="section-line"></div>
+        <p>I'm a results-driven operations professional with over 3 years of hands-on experience across healthcare and marketing. I thrive on making complex operations run smoothly — whether that's optimising inventory systems, coordinating multi-team projects, or supporting campaigns from concept to execution.</p>
+        <p>Based in Bangkok and open to diverse industries, I bring a disciplined analytical mindset combined with strong communication skills honed through bilingual client-facing roles. I'm currently expanding my toolkit with Google's Project Management Certificate and advanced Excel skills.</p>
+        <div class="value-grid">
+          <div class="value-card">
+            <h4>Analytical Thinker</h4>
+            <p>Data-driven approach to identifying inefficiencies and building better systems</p>
+          </div>
+          <div class="value-card">
+            <h4>Cross-Cultural Communicator</h4>
+            <p>Fluent in English & Burmese; experienced in diverse team environments</p>
+          </div>
+          <div class="value-card">
+            <h4>Process Builder</h4>
+            <p>Track record of designing tools and workflows that save time and reduce errors</p>
+          </div>
+          <div class="value-card">
+            <h4>Adaptable Learner</h4>
+            <p>Quickly adopts new tools, methods, and industry contexts</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label fade-in">Career History</div>
+    <h2 class="section-title fade-in">Professional Experience</h2>
+    <div class="section-line fade-in"></div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-title">Pharmacy Operations Assistant</div>
+            <div class="timeline-company">Tun Pharmacy · Mandalay, Myanmar</div>
+          </div>
+          <span class="timeline-date">Sep 2021 – Feb 2024</span>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Managed inventory of 500+ medical products, maintaining 98%+ stock availability through optimised reorder processes</li>
+          <li>Built an Excel-based inventory dashboard that reduced manual reporting time by ~30% and improved purchasing decisions</li>
+          <li>Assisted in monthly budgeting and purchasing, cutting unnecessary inventory costs through demand forecasting</li>
+          <li>Coordinated with suppliers and teams to ensure accurate documentation and timely delivery of medical stock</li>
+          <li>Delivered consistent customer service to 50+ daily patients while maintaining full healthcare regulatory compliance</li>
+        </ul>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-title">Marketing Operations Associate</div>
+            <div class="timeline-company">Traverse Myanmar · Mandalay, Myanmar</div>
+          </div>
+          <span class="timeline-date">May 2019 – Feb 2024</span>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Coordinated cross-departmental communication to identify client needs and improve project turnaround time</li>
+          <li>Supported planning and execution of multi-channel marketing campaigns, improving audience engagement metrics</li>
+          <li>Reduced client inquiry response time by establishing a structured communication workflow between sales and operations</li>
+          <li>Developed promotional materials and managed campaign scheduling across print and digital platforms</li>
+          <li>Tracked campaign KPIs and maintained project documentation for management reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label fade-in">Capabilities</div>
+    <h2 class="section-title fade-in">Skills & Expertise</h2>
+    <div class="section-line fade-in"></div>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-icon">⚙️</div>
+        <h3>Operations Management</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Inventory Control</span>
+          <span class="skill-tag">Stock Optimisation</span>
+          <span class="skill-tag">Budgeting</span>
+          <span class="skill-tag">Procurement</span>
+          <span class="skill-tag">Process Improvement</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📋</div>
+        <h3>Project Coordination</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Cross-Functional Teams</span>
+          <span class="skill-tag">Stakeholder Mgmt</span>
+          <span class="skill-tag">KPI Tracking</span>
+          <span class="skill-tag">Scheduling</span>
+          <span class="skill-tag">Documentation</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📊</div>
+        <h3>Data & Analysis</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Excel (Advanced)</span>
+          <span class="skill-tag">Google Sheets</span>
+          <span class="skill-tag">Dashboard Building</span>
+          <span class="skill-tag">Reporting</span>
+          <span class="skill-tag">Demand Forecasting</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📣</div>
+        <h3>Marketing Support</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Campaign Execution</span>
+          <span class="skill-tag">Content Planning</span>
+          <span class="skill-tag">CRM</span>
+          <span class="skill-tag">Social Media</span>
+          <span class="skill-tag">Client Relations</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🤝</div>
+        <h3>Communication</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">English (Fluent)</span>
+          <span class="skill-tag">Burmese (Native)</span>
+          <span class="skill-tag">Client-Facing</span>
+          <span class="skill-tag">Team Leadership</span>
+          <span class="skill-tag">Problem Solving</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🎓</div>
+        <h3>Currently Learning</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Google PM Certificate</span>
+          <span class="skill-tag">Notion / Asana</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">SQL Basics</span>
+          <span class="skill-tag">Agile / Scrum</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label fade-in">Portfolio</div>
+    <h2 class="section-title fade-in">Key Projects</h2>
+    <div class="section-line fade-in"></div>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-type">Operations · Data</div>
+        <h3>Inventory Optimisation Dashboard</h3>
+        <p>Designed and built a dynamic Excel/Google Sheets stock-tracking system with automated alerts for low inventory thresholds. Reduced manual reporting time by ~30% and improved purchasing decision accuracy for a 500+ product medical inventory.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Excel</span>
+          <span class="tech-tag">Google Sheets</span>
+          <span class="tech-tag">Data Visualisation</span>
+          <span class="tech-tag">Process Design</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-type">Marketing · Strategy</div>
+        <h3>Social Media Campaign Strategy</h3>
+        <p>Created a full 30-day social media campaign strategy for a travel brand including target audience analysis, content calendar, platform-specific messaging, and KPI framework — demonstrating end-to-end campaign planning skills.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Campaign Planning</span>
+          <span class="tech-tag">Content Strategy</span>
+          <span class="tech-tag">Audience Research</span>
+          <span class="tech-tag">KPI Framework</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-type">Operations · Workflow</div>
+        <h3>Client Response Workflow System</h3>
+        <p>Established a structured communication workflow between sales and operations teams at Traverse Myanmar, significantly reducing client inquiry response time and improving inter-departmental coordination.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Workflow Design</span>
+          <span class="tech-tag">SOP Writing</span>
+          <span class="tech-tag">Team Coordination</span>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-type">Coming Soon · 2025</div>
+        <h3>Project Management Capstone</h3>
+        <p>Completing Google's Project Management Certificate (Coursera) with a full capstone project applying Agile and Waterfall methodologies. Expected completion mid-2025 — will be added here upon completion.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Agile</span>
+          <span class="tech-tag">Scrum</span>
+          <span class="tech-tag">Risk Management</span>
+          <span class="tech-tag">Stakeholder Maps</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-label fade-in">Growth Plan</div>
+    <h2 class="section-title fade-in">2025–2026 Upskilling Roadmap</h2>
+    <div class="section-line fade-in"></div>
+    <div class="roadmap-grid">
+      <div class="roadmap-card fade-in">
+        <span class="roadmap-phase">Phase 1 · Now</span>
+        <h3>Core Certifications</h3>
+        <ul class="roadmap-items">
+          <li><span>✦</span>Google Project Management Certificate (Coursera)</li>
+          <li><span>✦</span>Microsoft Excel Associate (MO-201)</li>
+          <li><span>✦</span>Google Data Analytics Certificate</li>
+          <li><span>✦</span>Notion & Asana for project tracking</li>
+        </ul>
+      </div>
+      <div class="roadmap-card fade-in">
+        <span class="roadmap-phase">Phase 2 · Mid-2025</span>
+        <h3>Tools & Software</h3>
+        <ul class="roadmap-items">
+          <li><span>✦</span>Power BI or Tableau (data dashboards)</li>
+          <li><span>✦</span>SQL basics for data querying</li>
+          <li><span>✦</span>Jira for Agile project management</li>
+          <li><span>✦</span>Slack & MS Teams workflows</li>
+        </ul>
+      </div>
+      <div class="roadmap-card fade-in">
+        <span class="roadmap-phase">Phase 3 · 2026</span>
+        <h3>Advanced Skills</h3>
+        <ul class="roadmap-items">
+          <li><span>✦</span>PMP or CAPM Certification</li>
+          <li><span>✦</span>Lean Six Sigma Yellow Belt</li>
+          <li><span>✦</span>Financial modelling in Excel</li>
+          <li><span>✦</span>Business process automation (Zapier/Make)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2 class="section-title">Open to New Opportunities</h2>
+  <div class="section-line"></div>
+  <p>I'm actively seeking Business Operations and Project Management roles in Bangkok and beyond. Whether it's a full-time position, contract role, or just a conversation — I'd love to hear from you.</p>
+  <div class="contact-grid">
+    <a href="mailto:phyoewaiaung1003@gmail.com" class="contact-chip">✉️ phyoewaiaung1003@gmail.com</a>
+    <a href="tel:+66991430247" class="contact-chip">📞 +66 991 430 247</a>
+    <a href="https://linkedin.com" target="_blank" class="contact-chip">💼 LinkedIn Profile</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Phyoe Wai Aung (John) · Business Operations & Project Management Professional · Bangkok, Thailand</p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
